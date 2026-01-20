@@ -6,6 +6,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a Next.js 16.1.1 application built with React 19, TypeScript, and Tailwind CSS v4. The project uses the Next.js App Router architecture.
 
+## Coding Standards Documentation
+
+**Important:** Before generating any code, refer to the relevant documentation files in `src/docs/` for coding standards and best practices:
+
+| Document | Description |
+|----------|-------------|
+| [`src/docs/auth.md`](src/docs/auth.md) | Authentication standards using Clerk |
+| [`src/docs/datamutations.md`](src/docs/datamutations.md) | Data mutation patterns and standards |
+
+Always follow the patterns and guidelines defined in these documents when writing code related to their respective topics.
+
 ## Development Commands
 
 ```bash

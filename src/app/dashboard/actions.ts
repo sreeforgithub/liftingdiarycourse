@@ -4,6 +4,8 @@ import { db } from "@/src/db"
 import { workouts, workoutExercises, exercises, sets } from "@/src/db/schema"
 import { auth } from "@clerk/nextjs/server"
 import { and, eq, gte, lt } from "drizzle-orm"
+import { z } from "zod"
+import { createWorkout } from "@/src/data/workouts"
 
 export type WorkoutWithDetails = {
   id: number
@@ -122,4 +124,33 @@ export async function getWorkoutsByDate(date: Date): Promise<WorkoutWithDetails[
   )
 
   return workoutsWithDetails
+}
+
+// Zod schema for creating a workout
+const CreateWorkoutSchema = z.object({
+  name: z.string().min(1).max(100).nullable(),
+  notes: z.string().max(500).nullable(),
+  startedAt: z.coerce.date(),
+})
+
+export async function createWorkoutAction(input: z.infer<typeof CreateWorkoutSchema>) {
+  // 1. Validate input
+  const validated = CreateWorkoutSchema.parse(input)
+
+  // 2. Authenticate
+  const { userId } = await auth()
+  if (!userId) {
+    throw new Error("Unauthorized")
+  }
+
+  // 3. Call data helper
+  const workout = await createWorkout({
+    userId,
+    name: validated.name,
+    notes: validated.notes,
+    startedAt: validated.startedAt,
+  })
+
+  // 4. Return typed result
+  return workout
 }
