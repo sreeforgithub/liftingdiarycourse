@@ -7,8 +7,6 @@ import {
   SignedIn,
   SignedOut,
   UserButton,
-  SignIn,
-  SignUp,
 } from "@clerk/nextjs";
 import "./globals.css";
 
@@ -51,8 +49,6 @@ export default function RootLayout({
             </div>
           </header>
           {children}
-          <SignIn mode="modal" routing="virtual" />
-          <SignUp mode="modal" routing="virtual" />
         </body>
       </html>
     </ClerkProvider>

@@ -11,7 +11,10 @@
       "mcp__neon__describe_project",
       "mcp__neon__list_branch_computes",
       "mcp__neon__get_connection_string",
-      "Bash(npm run db:seed:*)"
+      "Bash(npm run db:seed:*)",
+      "Bash(npx shadcn@latest add calendar button card popover -y)",
+      "Bash(npm ls:*)",
+      "Bash(npm run build:*)"
     ]
   }
 }
