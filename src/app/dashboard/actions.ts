@@ -5,7 +5,7 @@ import { workouts, workoutExercises, exercises, sets } from "@/src/db/schema"
 import { auth } from "@clerk/nextjs/server"
 import { and, eq, gte, lt } from "drizzle-orm"
 import { z } from "zod"
-import { createWorkout } from "@/src/data/workouts"
+import { createWorkout, getWorkoutById, updateWorkout } from "@/src/data/workouts"
 
 export type WorkoutWithDetails = {
   id: number
@@ -150,6 +150,52 @@ export async function createWorkoutAction(input: z.infer<typeof CreateWorkoutSch
     notes: validated.notes,
     startedAt: validated.startedAt,
   })
+
+  // 4. Return typed result
+  return workout
+}
+
+export async function getWorkoutByIdAction(workoutId: number) {
+  // 1. Authenticate
+  const { userId } = await auth()
+  if (!userId) {
+    return null
+  }
+
+  // 2. Call data helper
+  const workout = await getWorkoutById(workoutId, userId)
+
+  return workout
+}
+
+// Zod schema for updating a workout
+const UpdateWorkoutSchema = z.object({
+  workoutId: z.number(),
+  name: z.string().min(1).max(100).nullable(),
+  notes: z.string().max(500).nullable(),
+  startedAt: z.coerce.date(),
+})
+
+export async function updateWorkoutAction(input: z.infer<typeof UpdateWorkoutSchema>) {
+  // 1. Validate input
+  const validated = UpdateWorkoutSchema.parse(input)
+
+  // 2. Authenticate
+  const { userId } = await auth()
+  if (!userId) {
+    throw new Error("Unauthorized")
+  }
+
+  // 3. Call data helper
+  const workout = await updateWorkout(validated.workoutId, userId, {
+    name: validated.name,
+    notes: validated.notes,
+    startedAt: validated.startedAt,
+  })
+
+  if (!workout) {
+    throw new Error("Workout not found")
+  }
 
   // 4. Return typed result
   return workout

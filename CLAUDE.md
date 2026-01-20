@@ -14,6 +14,7 @@ This is a Next.js 16.1.1 application built with React 19, TypeScript, and Tailwi
 |----------|-------------|
 | [`src/docs/auth.md`](src/docs/auth.md) | Authentication standards using Clerk |
 | [`src/docs/datamutations.md`](src/docs/datamutations.md) | Data mutation patterns and standards |
+| [`src/docs/routing.md`](src/docs/routing.md) | Route protection and dashboard structure |
 
 Always follow the patterns and guidelines defined in these documents when writing code related to their respective topics.
 
